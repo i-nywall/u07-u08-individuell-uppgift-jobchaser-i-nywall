@@ -16,8 +16,16 @@ export interface JobItemProps {
 
 export default function JobItem({ job }: JobItemProps) {
   return (
-    <div>
-      <h2 className="text-xl font-bold">{job.company}</h2>
-    </div>
+    <article className="border border-gray-300 rounded-lg p-4 text-gray-600">
+      <h3 className="text-xl font-bold text-gray-800">{job.company}</h3>
+      <p>{job.position}</p>
+      <p>{job.role}</p>
+      <p>{job.level}</p>
+      <p>{job.postedAt}</p>
+      <p>{job.contract}</p>
+      <p>{job.location}</p>
+      <p>{job.languages.join(", ")}</p>
+      <p>{job.tools.join(", ")}</p>
+    </article>
   );
 }
