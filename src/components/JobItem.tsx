@@ -18,6 +18,11 @@ export default function JobItem({ job }: JobItemProps) {
   return (
     <article className="border border-gray-300 rounded-lg p-4 text-gray-600">
       <h3 className="text-xl font-bold text-gray-800">{job.company}</h3>
+      <img
+        src={job.logo}
+        alt={job.company}
+        className="w-16 h-16 rounded-full"
+      />
       <p>{job.position}</p>
       <p>{job.role}</p>
       <p>{job.level}</p>
