@@ -1,5 +1,6 @@
 import { useState } from "react";
 import JobItem from "./JobItem";
+import Search from "./Search";
 import { type JobItemProps } from "./JobItem";
 
 export default function Joblist({ jobs }: { jobs: JobItemProps["job"][] }) {
@@ -12,13 +13,8 @@ export default function Joblist({ jobs }: { jobs: JobItemProps["job"][] }) {
   );
 
   return (
-    <>
-      <input
-        type="text"
-        placeholder="Search jobs..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
+    <div className="grid gap-4">
+      <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       {filteredJobs.length == 0 ? (
         <p>No jobs found!</p>
       ) : (
@@ -30,6 +26,6 @@ export default function Joblist({ jobs }: { jobs: JobItemProps["job"][] }) {
           ))}
         </ul>
       )}
-    </>
+    </div>
   );
 }
