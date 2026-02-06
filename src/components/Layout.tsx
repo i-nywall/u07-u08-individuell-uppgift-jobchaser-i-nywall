@@ -1,17 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import JobList from "./JobList";
+import SkeletonCards from "./SkeletonCards";
+import { fetchJobs } from "../lib/jobApi";
+
+const loadDelay = 1000;
 
 export default function Layout() {
   const { data, status } = useQuery({
     queryKey: ["jobs"],
-    queryFn: async () => {
-      const response = await fetch("./jobs.json");
-      if (!response.ok) {
-        throw new Error("Failed to fetch jobs");
-      }
-      return response.json();
-    },
-    placeholderData: [],
+    queryFn: () => fetchJobs(loadDelay),
   });
   return (
     <>
@@ -20,7 +17,7 @@ export default function Layout() {
         {status === "pending" ? (
           // Hmm maybe this should actually be in the jobblist component?
           // search disapears right now
-          <p>Loading...</p>
+          <SkeletonCards count={6} />
         ) : (
           <JobList jobs={data} />
         )}
