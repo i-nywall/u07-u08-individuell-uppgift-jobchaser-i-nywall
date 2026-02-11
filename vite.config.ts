@@ -23,6 +23,10 @@ export default defineConfig({
         find: "@lib",
         replacement: path.resolve(__dirname, "./src/lib"),
       },
+      {
+        find: "@context",
+        replacement: path.resolve(__dirname, "./src/context"),
+      },
     ],
   },
 });

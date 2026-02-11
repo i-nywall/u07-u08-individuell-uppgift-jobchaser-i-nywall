@@ -3,13 +3,16 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 const queryClient = new QueryClient();
 import Layout from "@components/Layout";
+import { ThemeProvider } from "@context/ThemeContext";
 
 const RootLayout = () => (
   <>
     <QueryClientProvider client={queryClient}>
-      <Layout>
-        <Outlet />
-      </Layout>
+      <ThemeProvider>
+        <Layout>
+          <Outlet />
+        </Layout>
+      </ThemeProvider>
     </QueryClientProvider>
     <TanStackRouterDevtools />
   </>
