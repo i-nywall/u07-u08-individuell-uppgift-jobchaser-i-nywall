@@ -5,5 +5,5 @@ export const Route = createFileRoute("/")({
 });
 
 export default function Index() {
-  return <main className="p-8 grid content-center gap-4">Hi</main>;
+  return <main>Hi</main>;
 }
