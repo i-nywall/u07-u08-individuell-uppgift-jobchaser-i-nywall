@@ -9,7 +9,7 @@ export default function ThemeToggle() {
 
   return (
     <button
-      className="light:bg-dark dark:bg-light rounded-full"
+      className="light:bg-dark dark:bg-light rounded-full aspect-ratio-square p-2"
       onClick={toggleTheme}
     >
       <div

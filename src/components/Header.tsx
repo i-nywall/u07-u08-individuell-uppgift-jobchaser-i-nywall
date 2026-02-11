@@ -4,7 +4,7 @@ import ThemeToggle from "@components/ThemeToggle";
 export default function Header() {
   return (
     // Need to rethink this layout
-    <div className="py-2 px-4 grid grid-cols-[auto_1fr_aut] gap-4">
+    <div className="py-2 px-4 grid grid-cols-[auto_1fr_auto] gap-4">
       <h1 className="text-3xl font-bold">Jobchaser</h1>
       <nav className="justify-self-center flex gap-2 items-center">
         <Link to="/" className="[&.active]:font-bold">
