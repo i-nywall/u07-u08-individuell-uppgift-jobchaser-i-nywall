@@ -12,7 +12,7 @@ export const Route = createFileRoute("/jobs")({
   component: Index,
 });
 
-const loadDelay = 1000;
+const loadDelay = 1500;
 
 export default function Index() {
   const { data: jobs, status } = useQuery({
@@ -37,8 +37,9 @@ export default function Index() {
   const content = contentObject[status];
 
   return (
-    <main className="p-8 grid content-center gap-4">
+    <main className="p-8 grid grid-rows-[auto-1fr] gap-4">
       <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+
       {content}
     </main>
   );
