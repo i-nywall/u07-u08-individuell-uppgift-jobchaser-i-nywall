@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
+import ThemeToggle from "@components/ThemeToggle";
 
 export default function Header() {
   return (
-    <div className="p-2 grid grid-cols-[auto_1fr] gap-4">
+    // Need to rethink this layout
+    <div className="py-2 px-4 grid grid-cols-[auto_1fr_aut] gap-4">
       <h1 className="text-3xl font-bold">Jobchaser</h1>
-      <nav className="justify-self-end flex gap-2 items-center">
+      <nav className="justify-self-center flex gap-2 items-center">
         <Link to="/" className="[&.active]:font-bold">
           Home
         </Link>
@@ -22,6 +24,7 @@ export default function Header() {
           Sign Up
         </Link>
       </nav>
+      <ThemeToggle />
     </div>
   );
 }
