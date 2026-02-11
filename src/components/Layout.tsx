@@ -32,7 +32,6 @@ export default function Layout() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Jobchaser</h1>
       <main className="p-8 grid content-center gap-4">
         <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         {content}
