@@ -11,6 +11,16 @@ export default function Header() {
         <Link to="/about" className="[&.active]:font-bold">
           About
         </Link>
+        <Link to="/jobs" className="[&.active]:font-bold">
+          jobs
+        </Link>
+        {/*TODO: Make only one visible at a time*/}
+        <Link to="/signin" className="[&.active]:font-bold">
+          Sign In
+        </Link>
+        <Link to="/signup" className="[&.active]:font-bold">
+          Sign Up
+        </Link>
       </nav>
     </div>
   );
