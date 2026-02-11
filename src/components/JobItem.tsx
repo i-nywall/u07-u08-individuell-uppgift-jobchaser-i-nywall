@@ -1,6 +1,6 @@
-import Badge from "./Badge";
-import Tag from "./Tag";
-import IconText from "./IconText";
+import Badge from "@components/Badge";
+import Tag from "@components/Tag";
+import IconText from "@components/IconText";
 
 export interface JobItemProps {
   job: {

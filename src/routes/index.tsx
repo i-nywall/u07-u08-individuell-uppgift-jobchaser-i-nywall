@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import JobList from "../components/JobList";
-import SkeletonCards from "../components/SkeletonCards";
-import { fetchJobs } from "../lib/jobApi";
-import Search from "../components/Search";
+
+import JobList from "@components/JobList";
+import SkeletonCards from "@components/SkeletonCards";
+import Search from "@components/Search";
+
+import { fetchJobs } from "@lib/jobApi";
+
 export const Route = createFileRoute("/")({
   component: Index,
 });
 
 const loadDelay = 1000;
 
-// Might rename this component or move the logic to a separate component
 export default function Index() {
   const { data: jobs, status } = useQuery({
     queryKey: ["jobs"],

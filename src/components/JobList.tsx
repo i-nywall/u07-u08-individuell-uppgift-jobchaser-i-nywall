@@ -1,5 +1,5 @@
-import JobItem from "./JobItem";
-import { type JobItemProps } from "./JobItem";
+import JobItem from "@components/JobItem";
+import { type JobItemProps } from "@components/JobItem";
 
 export default function Joblist({ jobs }: { jobs: JobItemProps["job"][] }) {
   return (

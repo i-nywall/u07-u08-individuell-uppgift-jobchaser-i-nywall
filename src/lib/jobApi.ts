@@ -1,4 +1,4 @@
-import { type JobItemProps } from "../components/JobItem";
+import { type JobItemProps } from "@components/JobItem";
 export const fetchJobs = async (delay = 0) => {
   // Simulate loading delay
   await new Promise((resolve) => setTimeout(resolve, delay));
