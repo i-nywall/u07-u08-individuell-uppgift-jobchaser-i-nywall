@@ -20,8 +20,8 @@ export default function Header() {
         <Link to="/signin" className="[&.active]:font-bold">
           Sign In
         </Link>
-        <Link to="/signup" className="[&.active]:font-bold">
-          Sign Up
+        <Link to="/registration" className="[&.active]:font-bold">
+          Register
         </Link>
       </nav>
       <ThemeToggle />
