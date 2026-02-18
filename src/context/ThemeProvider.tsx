@@ -3,27 +3,40 @@ import { ThemeContext, type Themes } from "./ThemeContext";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Themes>(() => {
-    // Get theme from local storage before defaulting to light
+    // Get theme from local storage before defaulting to auto
     const saved = localStorage.getItem("theme");
-    return saved ? (saved as Themes) : "light";
+    return saved ? (saved as Themes) : "auto";
   });
 
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+  /**
+   * Update theme and save it in local storage
+   */
+  const set = (theme: Themes) => {
+    setTheme(theme);
+    localStorage.setItem("theme", theme);
   };
 
   const value = {
     theme,
-    toggleTheme,
+    setTheme: set,
   };
 
   useEffect(() => {
-    // Update theme by setting class on body
-    document.body.classList.add(theme);
-    // Save theme to persistent between refreshes.
-    localStorage.setItem("theme", theme);
+    const prefersDarkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+    function updateTheme() {
+      // get preferred theme
+      const mediaTheme = prefersDarkMedia.matches ? "dark" : "light";
+      const pageTheme = theme === "auto" ? mediaTheme : theme;
+      // Update theme by setting attribute on body
+      document.body.setAttribute("data-theme", pageTheme);
+    }
+    // Call updateTheme to set initial theme
+    updateTheme();
+    // But also whenever preferred theme changes
+    prefersDarkMedia.addEventListener("change", updateTheme);
     return () => {
-      document.body.classList.remove(theme);
+      document.body.removeAttribute("data-theme");
+      prefersDarkMedia.removeEventListener("change", updateTheme);
     };
   }, [theme]);
 

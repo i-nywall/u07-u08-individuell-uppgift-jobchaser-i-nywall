@@ -24,7 +24,9 @@ export default function Header() {
           Register
         </Link>
       </nav>
-      <ThemeToggle />
+      <div>
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

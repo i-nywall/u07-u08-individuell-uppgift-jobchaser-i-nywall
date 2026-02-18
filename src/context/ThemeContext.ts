@@ -1,10 +1,10 @@
 import { createContext, useContext } from "react";
-// TODO: add SystemTheme
-export type Themes = "light" | "dark";
+
+export type Themes = "auto" | "light" | "dark";
 
 interface ThemeContextType {
   theme: Themes;
-  toggleTheme: () => void;
+  setTheme: (theme: Themes) => void;
 }
 
 export const ThemeContext = createContext<ThemeContextType | undefined>(
