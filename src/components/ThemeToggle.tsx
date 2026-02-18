@@ -3,10 +3,14 @@ import { useTheme, type Themes } from "@context/ThemeContext";
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
-  const themes: { id: Themes; icon: string }[] = [
-    { id: "light", icon: "i-heroicons:sun" },
-    { id: "dark", icon: "i-heroicons:moon" },
-    { id: "auto", icon: "i-heroicons:computer-desktop" },
+  const themes: { id: Themes; icon: string; ariaLabel: string }[] = [
+    { id: "light", icon: "i-heroicons:sun", ariaLabel: "Light Mode" },
+    { id: "dark", icon: "i-heroicons:moon", ariaLabel: "Dark Mode" },
+    {
+      id: "auto",
+      icon: "i-heroicons:computer-desktop",
+      ariaLabel: "Follow System theme",
+    },
   ];
 
   return (
@@ -17,6 +21,7 @@ export default function ThemeToggle() {
             key={themeButton.id}
             className={`has-checked:b-2 b-light dark:b-dark rounded-full size-8 grid place-content-center text-4`}
             htmlFor={themeButton.id}
+            aria-label={themeButton.ariaLabel}
           >
             <input
               type="radio"
