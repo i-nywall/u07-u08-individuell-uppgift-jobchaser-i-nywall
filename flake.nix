@@ -24,7 +24,7 @@
         # Therefore, this will add a default package that you can build using
         # `nix build` and run using `nix run`.
         process-compose."simple-example" = {config, ...}: let
-          dbName = "jobbchaser";
+          dbName = "jobchaser";
         in {
           imports = [
             inputs.services-flake.processComposeModules.default

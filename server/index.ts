@@ -1,8 +1,9 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import userRouter from "./routes/userRoutes";
 
-dotenv.config({path: 'server/.env'});
+dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -10,8 +11,16 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("Hello World!");
+app.use("/api/v1/users", userRouter);
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK" });
+});
+
+// Catch all
+app.use((req, res) => {
+  console.log(`Received request for ${req.path}`);
+  res.status(404).send("Route not found");
 });
 
 app.listen(port, () => {
