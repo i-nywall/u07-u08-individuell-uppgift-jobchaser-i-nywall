@@ -1,7 +1,7 @@
 create table users (
     id serial primary key,
     username text unique not null,
-    password text unique not null,
+    password text not null,
     email text unique not null,
     created_at timestamp not null default current_timestamp,
     last_login timestamp not null default current_timestamp
