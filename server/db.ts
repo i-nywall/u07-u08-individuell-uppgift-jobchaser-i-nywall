@@ -5,7 +5,7 @@ dotenv.config();
 const pool = new Pool({
   host: process.env.DB_HOST,
   database: process.env.DB_NAME,
-  port: process.env.DB_PORT,
+  port: parseInt(process.env.DB_PORT || "5432"),
 });
 
 export async function query<T>(sql: string, params?: unknown[]): Promise<T[]> {
