@@ -54,7 +54,9 @@ export function RegistrationForm() {
         placeholder="Confirm Password"
         {...register("passwordConfirmation", { required: true })}
       />
-      {errors.passwordConfirmation && <p className="text-red-900">Password Confirmation is required</p>}
+      {errors.passwordConfirmation && (
+        <p className="text-red-900">Password Confirmation is required</p>
+      )}
       <button
         type="submit"
         className="bg-gray-200 text-dark font-bold py-2 px-4 rounded-full hover:shadow-xl hover:outline-2"

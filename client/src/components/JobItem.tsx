@@ -28,11 +28,15 @@ export default function JobItem({ job }: JobItemProps) {
           className="w-16 h-16 rounded-full"
         />
         <div>
-          <p className="text-xl font-bold text-gray-800 dark:text-blue-200">{job.company}</p>
+          <p className="text-xl font-bold text-gray-800 dark:text-blue-200">
+            {job.company}
+          </p>
           <p>{job.postedAt}</p>
         </div>
       </div>
-      <h3 className="text-3xl font-bold text-gray-800 dark:text-blue-200">{job.position}</h3>
+      <h3 className="text-3xl font-bold text-gray-800 dark:text-blue-200">
+        {job.position}
+      </h3>
       <div className="flex gap-4">
         <IconText icon="i-heroicons:calendar" text={job.contract} />
         <IconText icon="i-heroicons:map-pin" text={job.location} />

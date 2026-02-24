@@ -1,49 +1,22 @@
 {
-  "name": "u07-u08-individuell-uppgift-jobchaser-i-nywall",
+  "name": "jobchaser",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "server": "tsx server/index.ts",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build",
+    "lint": "eslint . --fix",
+    "format": "prettier --write ."
   },
-  "dependencies": {
-    "@tanstack/react-query": "^5.90.20",
-    "@tanstack/react-router": "^1.159.5",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/pg": "^8.16.0",
-    "cors": "^2.8.6",
-    "dotenv": "^17.3.1",
-    "express": "^5.2.1",
-    "pg": "^8.18.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-hook-form": "^7.71.1"
+  "workspaces": {
+    "packages": [
+      "client",
+      "server"
+    ]
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@iconify-json/heroicons": "^1.2.3",
-    "@tanstack/eslint-plugin-query": "^5.91.4",
-    "@tanstack/react-router-devtools": "^1.159.5",
-    "@tanstack/router-plugin": "^1.159.5",
-    "@types/node": "^24.10.1",
-    "@types/react": "^19.2.5",
-    "@types/react-dom": "^19.2.3",
-    "@unocss/preset-icons": "^66.6.0",
-    "@unocss/preset-wind4": "^66.6.0",
-    "@vitejs/plugin-react": "^5.1.1",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
+    "eslint": "^9.39.3",
     "prettier": "^3.8.1",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.46.4",
-    "unocss": "^66.6.0",
-    "vite": "^7.2.4"
+    "typescript-eslint": "^8.56.1"
   }
 }
