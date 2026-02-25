@@ -1,4 +1,4 @@
-import { query } from "../lib/db";
+import { query } from "./lib/db";
 import { Router, Request, Response } from "express";
 
 interface User {

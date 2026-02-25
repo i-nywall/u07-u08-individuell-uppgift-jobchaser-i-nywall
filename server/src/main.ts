@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import userRouter from "./routes/userRoutes";
-import jobRouter from "./routes/jobRoutes";
+import userRouter from "./routes/users";
+import jobRouter from "./oldRoutes/jobRoutes";
 
 dotenv.config();
 const app = express();
