@@ -35,7 +35,6 @@
             initialDatabases = [
               {
                 name = dbName;
-                schemas = [./server/scripts/db.sql];
               }
             ];
           };
