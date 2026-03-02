@@ -2,15 +2,13 @@ import db from "../db/db";
 import { Router, Request, Response } from "express";
 import { users } from "../db/schema";
 import { eq } from "drizzle-orm";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+import { sendError } from "../lib/utils";
 
-interface User {
-  id: number;
-  username: string;
-  password: string;
-  email: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+const userInsertSchema = createInsertSchema(users, {
+  email: z.email(),
+}).pick({ username: true, email: true, password: true });
 
 const userRouter = Router();
 
@@ -37,13 +35,24 @@ userRouter.get("/:id", async (req: Request, res: Response) => {
 
 // Create a User
 userRouter.post("/", async (req: Request, res: Response) => {
-  return db
-    .insert(users)
-    .values(req.body)
-    .returning()
-    .then((data) => {
-      res.status(200).json(data);
-    });
+  try {
+    const validatedData = userInsertSchema.parse(req.body);
+    const result = await db.insert(users).values(validatedData).returning();
+    return res.status(201).json(result);
+  } catch (error) {
+    if (error instanceof Error) {
+      // Check for Unique Violation (Postgres 23505)
+      if ("code" in error && error.code === "23505") {
+        return res.status(409).json({
+          error: {
+            code: 409,
+            message: "A user with these details already exists.",
+          },
+        });
+      }
+      return sendError(res, error);
+    }
+  }
 });
 
 // Update a User
