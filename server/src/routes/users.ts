@@ -15,7 +15,7 @@ const usersArraySchema = z.array(userSelectSchema);
 const userRouter = Router();
 
 // Get All Users
-userRouter.get("/", async (req: Request, res: Response) => {
+userRouter.get("/", async (req, res) => {
   try {
     const result = await db.select().from(users);
     const parsedData = usersArraySchema.parse(result);
@@ -28,7 +28,7 @@ userRouter.get("/", async (req: Request, res: Response) => {
 });
 
 // Get User by ID
-userRouter.get("/:id", async (req: Request, res: Response) => {
+userRouter.get("/:id", async (req, res) => {
   try {
     const result = await db
       .select()
@@ -45,7 +45,7 @@ userRouter.get("/:id", async (req: Request, res: Response) => {
 });
 
 // Create a User
-userRouter.post("/", async (req: Request, res: Response) => {
+userRouter.post("/", async (req, res) => {
   try {
     const validatedData = userInsertSchema.parse(req.body);
     const result = await db.insert(users).values(validatedData).returning();
@@ -71,12 +71,12 @@ userRouter.post("/", async (req: Request, res: Response) => {
 });
 
 // Update a User
-userRouter.put("/:id", async (req: Request, res: Response) => {
+userRouter.put("/:id", async (req, res) => {
   try {
-    const parsedValues = userInsertSchema;
+    const parsedValues = userInsertSchema.partial().parse(req.body);
     const result = await db
       .update(users)
-      .set(req.body)
+      .set(parsedValues)
       .where(eq(users.id, Number(req.params.id)))
       .returning();
     const parsedData = userSelectSchema.parse(result[0]);
@@ -89,7 +89,7 @@ userRouter.put("/:id", async (req: Request, res: Response) => {
 });
 
 // DELETE
-userRouter.delete("/:id", async (req: Request, res: Response) => {
+userRouter.delete("/:id", async (req, res) => {
   try {
     const result = await db
       .delete(users)
