@@ -1,36 +1,47 @@
 import db from "../db/db";
 import { Router, Request, Response } from "express";
 import { users } from "../db/schema";
-import { eq } from "drizzle-orm";
-import { createInsertSchema } from "drizzle-zod";
+import { DrizzleQueryError, eq } from "drizzle-orm";
+import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
-import { sendError } from "../lib/utils";
+import { sendError, sendStatus } from "../lib/utils";
 
 const userInsertSchema = createInsertSchema(users, {
   email: z.email(),
 }).pick({ username: true, email: true, password: true });
 
+const userSelectSchema = createSelectSchema(users).omit({ password: true });
+const usersArraySchema = z.array(userSelectSchema);
 const userRouter = Router();
 
 // Get All Users
 userRouter.get("/", async (req: Request, res: Response) => {
-  return db
-    .select()
-    .from(users)
-    .then((data) => {
-      res.status(200).json(data);
-    });
+  try {
+    const result = await db.select().from(users);
+    const parsedData = usersArraySchema.parse(result);
+    return sendStatus(res, 200, { items: parsedData });
+  } catch (error) {
+    if (error instanceof Error) {
+      return sendError(res, error);
+    }
+  }
 });
 
 // Get User by ID
 userRouter.get("/:id", async (req: Request, res: Response) => {
-  return db
-    .select()
-    .from(users)
-    .where(eq(users.id, Number(req.params.id)))
-    .then((data) => {
-      res.status(200).json(data);
-    });
+  try {
+    const result = await db
+      .select()
+      .from(users)
+      .where(eq(users.id, Number(req.params.id)))
+      .limit(1);
+    const parsedData = userSelectSchema.parse(result[0]);
+    return sendStatus(res, 200, parsedData);
+  } catch (error) {
+    if (error instanceof Error) {
+      return sendError(res, error);
+    }
+  }
 });
 
 // Create a User
@@ -41,14 +52,18 @@ userRouter.post("/", async (req: Request, res: Response) => {
     return res.status(201).json(result);
   } catch (error) {
     if (error instanceof Error) {
-      // Check for Unique Violation (Postgres 23505)
-      if ("code" in error && error.code === "23505") {
-        return res.status(409).json({
-          error: {
-            code: 409,
-            message: "A user with these details already exists.",
-          },
-        });
+      // wow that's a lot of if statments
+      if (error instanceof DrizzleQueryError) {
+        if (error.cause && "code" in error.cause) {
+          if (error.cause.code === "23505") {
+            return res.status(409).json({
+              error: {
+                code: 409,
+                message: "A user with these details already exists.",
+              },
+            });
+          }
+        }
       }
       return sendError(res, error);
     }
@@ -57,24 +72,46 @@ userRouter.post("/", async (req: Request, res: Response) => {
 
 // Update a User
 userRouter.put("/:id", async (req: Request, res: Response) => {
-  return db
-    .update(users)
-    .set(req.body)
-    .where(eq(users.id, Number(req.params.id)))
-    .returning()
-    .then((data) => {
-      res.status(200).json(data);
-    });
+  try {
+    const parsedValues = userInsertSchema;
+    const result = await db
+      .update(users)
+      .set(req.body)
+      .where(eq(users.id, Number(req.params.id)))
+      .returning();
+    const parsedData = userSelectSchema.parse(result[0]);
+    return sendStatus(res, 200, parsedData);
+  } catch (error) {
+    if (error instanceof Error) {
+      return sendError(res, error);
+    }
+  }
 });
 
 // DELETE
 userRouter.delete("/:id", async (req: Request, res: Response) => {
-  return db
-    .delete(users)
-    .where(eq(users.id, Number(req.params.id)))
-    .then((data) => {
-      res.status(204).json(data);
-    });
+  try {
+    const result = await db
+      .delete(users)
+      .where(eq(users.id, Number(req.params.id)))
+      .returning();
+
+    if (result.length === 0) {
+      return res.status(404).json({
+        error: {
+          code: 404,
+          message: `A user with ID ${req.params.id} does not exist`,
+        },
+      });
+    }
+
+    const parsedData = userSelectSchema.parse(result[0]);
+    return sendStatus(res, 200, { ...parsedData, deleted: true });
+  } catch (error) {
+    if (error instanceof Error) {
+      return sendError(res, error);
+    }
+  }
 });
 
 export default userRouter;

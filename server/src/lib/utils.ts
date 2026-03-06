@@ -3,7 +3,7 @@ import * as apiTypes from "../types/api";
 import z from "zod";
 
 export function sendStatus(res: Response, status: number, data: apiTypes.Data) {
-  return res.status(status).json({ data: data });
+  return res.status(status).json({ data });
 }
 
 export function sendError(res: Response, error: Error) {

@@ -13,7 +13,8 @@ export type ApiResponse =
 
 export interface Data {
   deleted?: true;
-  items?: object[];
+  items?: { [key: string]: unknown }[];
+  [key: string]: unknown;
 }
 
 export interface Error {
