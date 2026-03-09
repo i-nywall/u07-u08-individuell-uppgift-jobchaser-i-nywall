@@ -7,7 +7,7 @@ import jwt from "jsonwebtoken";
 import db from "../db/db";
 import "dotenv/config";
 import { sendError, sendStatus } from "../lib/utils";
-import { DrizzleQueryError } from "drizzle-orm";
+import { DrizzleQueryError, eq } from "drizzle-orm";
 
 const SALT_ROUNDS = 10;
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -20,7 +20,12 @@ if (typeof JWT_SECRET === "undefined") {
 const userSignUpSchema = createInsertSchema(users, {
   email: z.email(),
 }).pick({ username: true, email: true, password: true });
-const userSelectSchema = createSelectSchema(users).omit({ password: true });
+const userSignInSchema = userSignUpSchema.pick({
+  email: true,
+  password: true,
+});
+const userFullSelectSchema = createSelectSchema(users);
+const userSelectSchema = userFullSelectSchema.omit({ password: true });
 
 authRouter.post("/signup", async (req, res) => {
   try {
@@ -60,6 +65,45 @@ authRouter.post("/signup", async (req, res) => {
           }
         }
       }
+      return sendError(res, error);
+    }
+  }
+});
+
+authRouter.post("/signIn", async (req, res) => {
+  try {
+    // get email, password
+    const parsedData = userSignInSchema.parse(req.body);
+
+    // check if user exists
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, parsedData.email));
+    if (!user) {
+      return res.status(401).json({
+        error: { code: 401, message: "No user exists with these details" },
+      });
+    }
+    const parsedUser = userFullSelectSchema.parse(user);
+
+    const { password, ...userNoPassword } = parsedUser;
+    const passwordMatch = await bcrypt.compare(parsedData.password, password);
+
+    if (!passwordMatch) {
+      return res.status(401).json({
+        error: { code: 401, message: "Password does not match" },
+      });
+    }
+
+    // generate jwt token
+    const token = jwt.sign({ userId: parsedUser.id }, JWT_SECRET, {
+      expiresIn: "7d",
+    });
+
+    return sendStatus(res, 200, { ...userNoPassword, token });
+  } catch (error) {
+    if (error instanceof Error) {
       return sendError(res, error);
     }
   }
