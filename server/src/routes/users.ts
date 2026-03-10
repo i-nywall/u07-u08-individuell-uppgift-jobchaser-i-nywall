@@ -5,6 +5,7 @@ import { DrizzleQueryError, eq } from "drizzle-orm";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { z } from "zod";
 import { sendError, sendStatus } from "../lib/utils";
+import { authenticate, AuthRequest } from "../middleware/auth";
 
 const userInsertSchema = createInsertSchema(users, {
   email: z.email(),
@@ -45,6 +46,7 @@ userRouter.get("/:id", async (req, res) => {
 });
 
 // Create a User
+// maybe this should be removed? and only signup should be allowed?
 userRouter.post("/", async (req, res) => {
   try {
     const validatedData = userInsertSchema.parse(req.body);
@@ -71,13 +73,19 @@ userRouter.post("/", async (req, res) => {
 });
 
 // Update a User
-userRouter.put("/:id", async (req, res) => {
+userRouter.put("/:id", authenticate, async (req: AuthRequest, res) => {
   try {
+    const id = Number(req.params.id);
+
+    if (id !== req.userID) {
+      throw new Error("You can't modify this user");
+    }
+
     const parsedValues = userInsertSchema.partial().parse(req.body);
     const result = await db
       .update(users)
       .set(parsedValues)
-      .where(eq(users.id, Number(req.params.id)))
+      .where(eq(users.id, id))
       .returning();
     const parsedData = userSelectSchema.parse(result[0]);
     return sendStatus(res, 200, parsedData);
@@ -89,12 +97,14 @@ userRouter.put("/:id", async (req, res) => {
 });
 
 // DELETE
-userRouter.delete("/:id", async (req, res) => {
+userRouter.delete("/:id", authenticate, async (req: AuthRequest, res) => {
   try {
-    const result = await db
-      .delete(users)
-      .where(eq(users.id, Number(req.params.id)))
-      .returning();
+    const id = Number(req.params.id);
+
+    if (id !== req.userID) {
+      throw new Error("You can't delete this user");
+    }
+    const result = await db.delete(users).where(eq(users.id, id)).returning();
 
     if (result.length === 0) {
       return res.status(404).json({
