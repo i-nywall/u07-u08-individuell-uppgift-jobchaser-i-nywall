@@ -20,6 +20,9 @@ export const users = pgTable("users", {
 export const jobs = pgTable("jobs", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
+  user_id: integer("user_id")
+    .notNull()
+    .references(() => users.id),
   created_at: timestamp("created_at").notNull().defaultNow(),
 });
 

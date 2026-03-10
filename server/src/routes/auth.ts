@@ -45,7 +45,7 @@ authRouter.post("/signup", async (req, res) => {
     const parsedUser = userSelectSchema.parse(user);
 
     // generate jwt token
-    const token = jwt.sign({ userId: parsedUser.id }, JWT_SECRET, {
+    const token = jwt.sign({ userID: parsedUser.id }, JWT_SECRET, {
       expiresIn: "7d",
     });
 

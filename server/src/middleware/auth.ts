@@ -4,8 +4,8 @@ import jwt from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-interface AuthRequest extends Request {
-  userId?: number;
+export interface AuthRequest extends Request {
+  userID?: number;
 }
 
 export function authenticate(
@@ -25,9 +25,9 @@ export function authenticate(
     if (typeof JWT_SECRET === "undefined") {
       throw new Error("JWT_SECRET is not set");
     }
-    const payload = jwt.verify(token, JWT_SECRET) as { userId: number };
+    const payload = jwt.verify(token, JWT_SECRET) as { userID: number };
 
-    req.userId = payload.userId;
+    req.userID = payload.userID;
     next();
   } catch (error) {
     if (error instanceof Error) {

@@ -5,6 +5,7 @@ import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import z from "zod";
 import { sendError, sendStatus } from "../lib/utils";
 import { DrizzleQueryError, eq } from "drizzle-orm";
+import { authenticate, AuthRequest } from "../middleware/auth";
 
 const jobsInsertSchema = createInsertSchema(jobs).pick({ title: true });
 const jobsSelectSchema = createSelectSchema(jobs);
@@ -42,10 +43,16 @@ jobRouter.get("/:id", async (req, res) => {
 });
 
 // Create a Job
-jobRouter.post("/", async (req, res) => {
+jobRouter.post("/", authenticate, async (req: AuthRequest, res) => {
   try {
+    if (typeof req.userID === "undefined") {
+      throw new Error("not authenticated");
+    }
     const validatedData = jobsInsertSchema.parse(req.body);
-    const result = await db.insert(jobs).values(validatedData).returning();
+    const result = await db
+      .insert(jobs)
+      .values({ ...validatedData, user_id: req.userID })
+      .returning();
     return res.status(201).json(result);
   } catch (error) {
     if (error instanceof Error) {
@@ -67,8 +74,23 @@ jobRouter.post("/", async (req, res) => {
 });
 
 // Update a Job
-jobRouter.put("/:id", async (req, res) => {
+jobRouter.put("/:id", authenticate, async (req: AuthRequest, res) => {
   try {
+    const [existingJob] = await db
+      .select()
+      .from(jobs)
+      .where(eq(jobs.id, Number(req.params.id)))
+      .limit(1);
+
+    if (!existingJob) {
+      throw new Error("Does not exist");
+    }
+
+    // make sure users can only update jobs the created
+    if (existingJob.user_id !== req.userID) {
+      throw new Error("You don't own this job");
+    }
+
     const parsedValues = jobsInsertSchema.partial().parse(req.body);
     const result = await db
       .update(jobs)
@@ -85,14 +107,15 @@ jobRouter.put("/:id", async (req, res) => {
 });
 
 // DELETE
-jobRouter.delete("/:id", async (req, res) => {
+jobRouter.delete("/:id", authenticate, async (req: AuthRequest, res) => {
   try {
-    const result = await db
-      .delete(jobs)
+    const [existingJob] = await db
+      .select()
+      .from(jobs)
       .where(eq(jobs.id, Number(req.params.id)))
-      .returning();
+      .limit(1);
 
-    if (result.length === 0) {
+    if (!existingJob) {
       return res.status(404).json({
         error: {
           code: 404,
@@ -100,6 +123,16 @@ jobRouter.delete("/:id", async (req, res) => {
         },
       });
     }
+
+    // make sure users can only delete jobs the created
+    if (existingJob.user_id !== req.userID) {
+      throw new Error("You don't own this job");
+    }
+
+    const result = await db
+      .delete(jobs)
+      .where(eq(jobs.id, Number(req.params.id)))
+      .returning();
 
     const parsedData = jobsSelectSchema.parse(result[0]);
     return sendStatus(res, 200, { ...parsedData, deleted: true });
