@@ -2,9 +2,9 @@ import { useState } from "react";
 import { AuthContext } from "./AuthContext";
 
 const TOKEN_NAME = "token";
-
+const savedToken = await cookieStore.get(TOKEN_NAME);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(savedToken?.value || null);
 
   /**
    * Update theme and save it in local storage
