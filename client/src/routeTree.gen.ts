@@ -8,114 +8,114 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as SigninRouteImport } from "./routes/signin";
-import { Route as RegistrationRouteImport } from "./routes/registration";
-import { Route as JobsRouteImport } from "./routes/jobs";
-import { Route as AboutRouteImport } from "./routes/about";
-import { Route as IndexRouteImport } from "./routes/index";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as RegistrationRouteImport } from './routes/registration'
+import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as IndexRouteImport } from './routes/index'
 
 const SigninRoute = SigninRouteImport.update({
-  id: "/signin",
-  path: "/signin",
+  id: '/signin',
+  path: '/signin',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const RegistrationRoute = RegistrationRouteImport.update({
-  id: "/registration",
-  path: "/registration",
+  id: '/registration',
+  path: '/registration',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const JobsRoute = JobsRouteImport.update({
-  id: "/jobs",
-  path: "/jobs",
+  id: '/jobs',
+  path: '/jobs',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const AboutRoute = AboutRouteImport.update({
-  id: "/about",
-  path: "/about",
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute;
-  "/about": typeof AboutRoute;
-  "/jobs": typeof JobsRoute;
-  "/registration": typeof RegistrationRoute;
-  "/signin": typeof SigninRoute;
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/jobs': typeof JobsRoute
+  '/registration': typeof RegistrationRoute
+  '/signin': typeof SigninRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute;
-  "/about": typeof AboutRoute;
-  "/jobs": typeof JobsRoute;
-  "/registration": typeof RegistrationRoute;
-  "/signin": typeof SigninRoute;
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/jobs': typeof JobsRoute
+  '/registration': typeof RegistrationRoute
+  '/signin': typeof SigninRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  "/": typeof IndexRoute;
-  "/about": typeof AboutRoute;
-  "/jobs": typeof JobsRoute;
-  "/registration": typeof RegistrationRoute;
-  "/signin": typeof SigninRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/jobs': typeof JobsRoute
+  '/registration': typeof RegistrationRoute
+  '/signin': typeof SigninRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: "/" | "/about" | "/jobs" | "/registration" | "/signin";
-  fileRoutesByTo: FileRoutesByTo;
-  to: "/" | "/about" | "/jobs" | "/registration" | "/signin";
-  id: "__root__" | "/" | "/about" | "/jobs" | "/registration" | "/signin";
-  fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths: '/' | '/about' | '/jobs' | '/registration' | '/signin'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/' | '/about' | '/jobs' | '/registration' | '/signin'
+  id: '__root__' | '/' | '/about' | '/jobs' | '/registration' | '/signin'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  AboutRoute: typeof AboutRoute;
-  JobsRoute: typeof JobsRoute;
-  RegistrationRoute: typeof RegistrationRoute;
-  SigninRoute: typeof SigninRoute;
+  IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  JobsRoute: typeof JobsRoute
+  RegistrationRoute: typeof RegistrationRoute
+  SigninRoute: typeof SigninRoute
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    "/signin": {
-      id: "/signin";
-      path: "/signin";
-      fullPath: "/signin";
-      preLoaderRoute: typeof SigninRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/registration": {
-      id: "/registration";
-      path: "/registration";
-      fullPath: "/registration";
-      preLoaderRoute: typeof RegistrationRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/jobs": {
-      id: "/jobs";
-      path: "/jobs";
-      fullPath: "/jobs";
-      preLoaderRoute: typeof JobsRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/about": {
-      id: "/about";
-      path: "/about";
-      fullPath: "/about";
-      preLoaderRoute: typeof AboutRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/": {
-      id: "/";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registration': {
+      id: '/registration'
+      path: '/registration'
+      fullPath: '/registration'
+      preLoaderRoute: typeof RegistrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobs': {
+      id: '/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,7 +125,7 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRoute,
   RegistrationRoute: RegistrationRoute,
   SigninRoute: SigninRoute,
-};
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()

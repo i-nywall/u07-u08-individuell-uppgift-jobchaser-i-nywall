@@ -1,9 +1,22 @@
+import { useAuth } from "@context/AuthContext";
+import { useMutation } from "@tanstack/react-query";
 import { useForm, type SubmitHandler } from "react-hook-form";
 interface Inputs {
   username: string;
   email: string;
   password: string;
   passwordConfirmation: string;
+}
+
+async function registerFunction(data: Inputs) {
+  const response = await fetch("http://localhost:3000/api/v1/auth/signup", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  return response.json();
 }
 
 export function RegistrationForm() {
@@ -13,9 +26,20 @@ export function RegistrationForm() {
     formState: { errors },
   } = useForm<Inputs>();
 
-  const onSubmit: SubmitHandler<Inputs> = (data) => {
-    // Just log right now
-    console.log(data);
+  const auth = useAuth();
+  const mutation = useMutation({
+    mutationFn: registerFunction,
+    onSuccess: (response) => {
+      const { token } = response.data;
+      if (typeof token === "string") {
+        auth.setToken(token);
+      }
+    },
+    // TODO: handle errors
+  });
+
+  const onSubmit: SubmitHandler<Inputs> = async (data) => {
+    mutation.mutate(data);
   };
   return (
     <form className="grid gap-2" onSubmit={handleSubmit(onSubmit)}>

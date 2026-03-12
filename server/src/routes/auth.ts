@@ -28,6 +28,8 @@ const userFullSelectSchema = createSelectSchema(users);
 const userSelectSchema = userFullSelectSchema.omit({ password: true });
 
 authRouter.post("/signup", async (req, res) => {
+  console.log(`Received request for ${req.path}`);
+  console.log("body", req.body);
   try {
     // get username, email, password
     const parsedData = userSignUpSchema.parse(req.body);
