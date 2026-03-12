@@ -1,7 +1,20 @@
+import { useAuth } from "@context/AuthContext";
+import { useMutation } from "@tanstack/react-query";
 import { useForm, type SubmitHandler } from "react-hook-form";
 interface Inputs {
-  username: string;
+  email: string;
   password: string;
+}
+
+async function signInFunction(data: Inputs) {
+  const response = await fetch("http://localhost:3000/api/v1/auth/signin", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  return response.json();
 }
 
 export function SignInForm() {
@@ -11,21 +24,32 @@ export function SignInForm() {
     formState: { errors },
   } = useForm<Inputs>();
 
+  const auth = useAuth();
+  const mutation = useMutation({
+    mutationFn: signInFunction,
+    onSuccess: (response) => {
+      const { token } = response.data;
+      if (typeof token === "string") {
+        auth.setToken(token);
+      }
+    },
+    // TODO: handle errors
+  });
+
   const onSubmit: SubmitHandler<Inputs> = (data) => {
-    // Just log right now
-    console.log(data);
+    mutation.mutate(data);
   };
   return (
     <form className="grid gap-2" onSubmit={handleSubmit(onSubmit)}>
-      <label htmlFor="username">Username:</label>
+      <label htmlFor="email">Username:</label>
       <input
         className="border border-gray-300 rounded-md p-2 bg-white text-dark"
-        type="text"
-        id="username"
-        placeholder="Alice"
-        {...register("username", { required: true })}
+        type="email"
+        id="email"
+        placeholder="alice@example.com"
+        {...register("email", { required: true })}
       />
-      {errors.username && <p className="text-red-900">Username is required</p>}
+      {errors.email && <p className="text-red-900">Email is required</p>}
       <label htmlFor="password">Password:</label>
       <input
         className="border border-gray-300 rounded-md p-2 bg-white text-dark"

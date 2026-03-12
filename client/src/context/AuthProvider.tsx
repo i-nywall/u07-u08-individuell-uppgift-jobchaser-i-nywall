@@ -10,7 +10,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
    * Update theme and save it in local storage
    */
   const set = async (token: string) => {
-    console.log("setting token:", token);
     setToken(token);
     try {
       const day = 24 * 60 * 60 * 1000;
